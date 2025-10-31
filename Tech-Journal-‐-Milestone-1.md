@@ -5,6 +5,9 @@
 - **Creation of Internal Virtual Network**
 - **Configuration of Firewall and Management Systems**
 
+##Network Diagram:
+![alt text](https://github.com/Peytonvt/SYS-350/blob/main/Network-Diagram.drawio.png "SYS-350 Network Diagram")
+
 ## Install ESXi:
 ### Requirements:
 > Created bootable ESXi using Rufus
