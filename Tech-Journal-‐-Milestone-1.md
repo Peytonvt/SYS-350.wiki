@@ -46,7 +46,7 @@ OS        | FreeBSD (64-bit) 12+ | Ubuntu 64-bit |
 > ISO's for install can be found in Datastore folder from the previous step
 ### Initial pfSense Setup:
 ```
-WAN IP: 192.168.3.52/24
+WAN IP: 192.168.3.24/24
 WAN Gateway: 192.168.3.250
 
 LAN IP: 10.0.17.2/24
