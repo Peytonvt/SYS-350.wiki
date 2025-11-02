@@ -59,6 +59,6 @@ Enabled
 ## Firewall Rules: 
 > You will need to configure pfSense to allow MGMT and LAN to access DMZ but not the other way around. DMZ Should not be able to connect to MGMT and LAN. Set a rule to allow web ports (80,443) from anywhere to DMZ.
 
-### pfSense DMZ Rules: (Top Down)
+### pfSense DMZ Rules (Top Down):
 
 ![Firewall-Rules](https://github.com/Peytonvt/SYS-350/blob/main/firewall-rules.png)
