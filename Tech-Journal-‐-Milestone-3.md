@@ -61,4 +61,4 @@ Enabled
 
 ### pfSense DMZ Rules: (Top Down)
 
-(https://github.com/Peytonvt/SYS-350/blob/main/firewall-rules.png)
+![Firewall-Rules](https://github.com/Peytonvt/SYS-350/blob/main/firewall-rules.png)
