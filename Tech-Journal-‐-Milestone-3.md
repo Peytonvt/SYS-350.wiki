@@ -32,6 +32,11 @@ MGMT: 10.0.19.x/24
 Gateway 10.0.19.2
 ```
 
+##
+
+
+
+## Firewall Rules: 
 Now on pfSense's online portal, configure the following Firewall Rules,
 > Firewall > Rules > Edit
 ### DMZ pfSense Rules:
@@ -56,9 +61,15 @@ Destination: Any
 
 Enabled
 ```
-## Firewall Rules: 
+
 > You will need to configure pfSense to allow MGMT and LAN to access DMZ but not the other way around. DMZ Should not be able to connect to MGMT and LAN. Set a rule to allow web ports (80,443) from anywhere to DMZ.
 
 ### pfSense DMZ Rules (Top Down):
 
 ![Firewall-Rules](https://github.com/Peytonvt/SYS-350/blob/main/firewall-rules.png)
+
+## Web Server Deployment:
+> I used Apache and PHP for my Web Server; you can use NGINX or something similar
+
+[index.html](https://github.com/Peytonvt/SYS-350/blob/main/index.html)
+
