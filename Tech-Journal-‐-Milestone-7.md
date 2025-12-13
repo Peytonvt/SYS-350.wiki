@@ -1,54 +1,55 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Milestone 7: Hyper-V Linked Clones and Automation</h1>
-<h2>Overview:</h2>
-<ul>
-<li><strong>Create a Base VM (Parent Disk)</strong></li>
-<li><strong>Configure Read-Only Permissions for Parent Disk</strong></li>
-<li><strong>Create Linked Clones Using Differencing Disks</strong></li>
-<li><strong>Automate VM Deployment with PowerShell</strong></li>
-</ul>
-<h2>VM Configuration Table:</h2>
-<blockquote>
-<p>Always disable Secure Boot for Linux VMs on Hyper-V</p>
-</blockquote>
+# Milestone 7: Hyper-V Linked Clones and Automation
 
-VM Config | Base Image | Linked Clone
--- | -- | --
-CPU | 2 Cores | 4 Cores
-RAM | 2GB | 4GB
-Network | HyperV-WAN | HyperV-WAN
-OS | Ubuntu | Rocky Linux
+## Overview:
+- **Creation of a Hyper-V Base Virtual Machine**
+- **Configuration of Linked (Differencing) Virtual Hard Disks**
+- **Deployment of Child Virtual Machines**
+- **Automation of VM Management with PowerShell**
+- **Comparison of Manual vs Automated VM Provisioning**
 
+---
 
-<h2>Understanding Linked Clones:</h2>
-<p>Linked clones are useful for rapid VM deployment when most of the OS disk can remain static. They work by creating a parent disk that remains read-only, while child VMs use differencing disks that only store changes from the parent.</p>
-<h3>Key Concepts:</h3>
-<ul>
-<li><strong>Parent Disk</strong>: Base VM configured with necessary software, set to read-only</li>
-<li><strong>Child Disk</strong>: Differencing disk that references the parent and stores only changes</li>
-<li><strong>Space Efficiency</strong>: Child disks are very small initially, growing only as changes are made</li>
-</ul>
-<h2></h2>
-<h2>Creating the Parent Disk:</h2>
-<h3>Base VM Setup:</h3>
-<ol>
-<li>Create a new VM in Hyper-V with desired configuration</li>
-<li>Install the OS from ISO (available at internal repository)</li>
-<li>Configure network adapter to HyperV-WAN</li>
-<li><strong>Disable Secure Boot</strong> in firmware settings</li>
-</ol>
-<h3>Baseline the VM:</h3>
-<p>Use the sealing script to prepare the base image:</p>
-<pre><code class="language-bash"># Hyper-V Ubuntu Sealer Script
-# Cleans logs, histories, and prepares VM for cloning
-</code></pre>
-<h3>Create Checkpoint:</h3>
-<p>Take a checkpoint (snapshot) of the VM before proceeding:</p>
-<ul>
-<li>Power off the VM</li>
-<li>Right-click VM → Checkpoint</li>
-<li>This creates a recovery point for the base image</li>
-</ul>
-<h3>Set Parent Disk to Read-Only:</h3>
+## Environment:
+- **Hypervisor:** Microsoft Hyper-V  
+- **Network:** HyperV-WAN  
+- **Shell:** PowerShell  
+- **Disk Type:** VHDX (Differencing Disk)
 
+---
+
+## Linked Clone Concept:
+> Linked clones allow rapid VM deployment by referencing a shared, read-only parent disk. Child disks only store changes, resulting in smaller disk usage and faster provisioning.
+
+---
+
+## Parent Disk Preparation:
+1. Locate the base virtual hard disk used by the base VM.
+2. Set the parent VHDX file to read-only to prevent modification by child disks.
+
+## Final Script:
+
+```powershell
+$parentVHD = Get-Item "C:\Users\Public\Documents\Hyper-V\Virtual hard disks\rocky-base.vhdx"
+$parentVHD.Attributes = $parentVHD.Attributes -bor [System.IO.FileAttributes]::ReadOnly
+
+`# Specificy path to the origianl VM VHD.
+$parentVHD = Get-Item "C:\Users\Public\Documents\Hyper-V\Virtual hard disks\rocky-base.vhdx"
+
+# Change the origianl VHD to read only.
+$parentVHD.Attributes = $parentVHD.Attributes -bor [System.IO.FileAttributes]::ReadOnly
+
+# Create the new Differencing VHD
+New-VHD -Path "C:\Users\Public\Documents\Hyper-V\Virtual hard disks\rocky-clone1.vhdx" -ParentPath $parentVHD -Differencing
+$childVHD = Get-Item "C:\Users\Public\Documents\Hyper-V\Virtual hard disks\rocky-clone1.vhdx"
+
+# Create the VM using the Differencing VHD and configure settings
+New-VM -Name rocky-clone1 -MemoryStartupBytes 4GB -BootDevice VHD -VHDPath $childVHD -Path .\VMData -Generation 2 -Switch HyperV-WAN
+Set-VMProcessor -VMName rocky-clone1 -Count 4
+
+# Disable Secure Boot
+Set-VMFirmware -VMName rocky-clone1 -EnableSecureBoot off
+
+# Start up the VM and Display Details
+Start-VM -Name rocky-clone1
+Get-VM -Name rocky-clone1
+`
