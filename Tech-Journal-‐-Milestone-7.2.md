@@ -124,46 +124,9 @@ function delete-vm {
 4. Removes VM from Hyper-V
 5. Deletes all VHD files from disk
 
-### Function 7: Copy File to VM (copy-file-to-vm)
-> Transfers files from host to guest VM
-```powershell
-function copy-file-to-vm {
-    param([string]$Name)
-    Copy-VMFile -Name $Name -SourcePath $sourcePath `
-        -DestinationPath $destPath -FileSource Host -CreateFullPath
-}
-```
-**Requirements:**
-- VM must be running
-- Integration Services must be enabled
-- Guest Service Interface must be active
-**Process:**
-1. Verifies VM state
-2. Prompts for credentials
-3. Gets source and destination paths
-4. Copies file using Copy-VMFile cmdlet
+### Function 7 & 8
 
-### Function 8: Execute Command on VM (execute-command-on-vm)
-> Runs PowerShell commands on guest VM
-```powershell
-function execute-command-on-vm {
-    param([string]$Name)
-    $result = Invoke-Command -VMName $Name -Credential $cred `
-        -ScriptBlock { param($cmd) Invoke-Expression $cmd } `
-        -ArgumentList $command
-}
-```
-**Requirements:**
-- VM must be running
-- PowerShell Direct must be enabled
-- Integration Services must be active
-- Windows-based VM with PowerShell
-**Process:**
-1. Checks VM state
-2. Prompts for credentials
-3. Gets command to execute
-4. Runs command via Invoke-Command
-5. Displays output
+Couldn't complete
 
 ## Script Execution:
 
