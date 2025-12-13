@@ -128,72 +128,8 @@ function delete-vm {
 
 Couldn't complete
 
-## Script Execution:
 
-### Prerequisites:
-```powershell
-# Must run as Administrator
-$isAdmin = ([Security.Principal.WindowsPrincipal] `
-    [Security.Principal.WindowsIdentity]::GetCurrent() `
-).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-```
 
-### Running the Script:
-```powershell
-# Right-click PowerShell ISE or Terminal
-# Select "Run as Administrator"
-.\hyper-v-menu-1__2_.ps1
-```
 
-### Menu Navigation:
-```
-1: VM Quick Info
-2: VM 5 Details
-3: Restore From Latest Snapshot
-4: Create a Full Clone of a VM
-5: Set VM Memory
-6: Delete a VM from Disk
-7: Copy a File to a VM
-8: Execute a Command on a VM
-Q: Quit
-```
 
-## Error Handling:
 
-### Common Issues and Solutions:
-**Administrator Privileges:**
-- Script checks for admin rights on startup
-- Exits with warning if not elevated
-
-**VM State Validation:**
-- Functions verify VM exists before operations
-- Checks if VM is running when required
-
-**Integration Services:**
-- Copy and Execute functions require Integration Services
-- Script provides troubleshooting tips on failure
-
-## Testing Examples:
-
-### Test VM Quick Info:
-```powershell
-# Select option 1
-# Output shows all VMs with State and IPs
-```
-
-### Test Clone VM:
-```powershell
-# Select option 4
-# Enter source VM: "win10-base"
-# Enter clone name: "win10-clone01"
-# Confirms shutdown and creates clone
-```
-
-### Test Execute Command:
-```powershell
-# Select option 8
-# Enter VM name
-# Enter credentials
-# Command: Get-ComputerInfo | Select-Object CsName, WindowsVersion
-# Displays system information
-```
